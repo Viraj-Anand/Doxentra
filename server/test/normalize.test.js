@@ -40,6 +40,14 @@ test('parseAmount handles ₹, Rs., lakh grouping and /-', () => {
   assert.equal(parseAmount(42), 42);
 });
 
+test('parseAmount keeps a minus that comes after the currency', () => {
+  assert.equal(parseAmount('₹ -1,250.50'), -1250.5);
+  assert.equal(parseAmount('INR -500'), -500);
+  assert.equal(parseAmount('Rs. -५००'), -500);
+  assert.equal(normalizeValue({ type: 'amount' }, '₹ -1,250.50'), -1250.5);
+  assert.equal(parseAmount('Rs. 500/-'), 500);
+});
+
 test('parseNumber takes the first number', () => {
   assert.equal(parseNumber('78.5%'), 78.5);
   assert.equal(parseNumber('450 / 500'), 450);
